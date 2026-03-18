@@ -1,0 +1,768 @@
+:root {
+  --bg: #0b1220;
+  --green: #0f7a35;
+  --card: #13294b;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, .82);
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --radius: 14px;
+  --line: rgba(255, 255, 255, .14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(900px 600px at 50% 0%, rgba(255, 255, 255, .06), transparent 60%),
+    radial-gradient(900px 600px at 20% 100%, rgba(15, 122, 53, .14), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  background: var(--green);
+  padding: 16px 16px;
+}
+
+.topbar__inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  opacity: .9;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.who__label {
+  font-size: .85rem;
+  font-weight: 700;
+  opacity: .92;
+}
+
+.who input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(0, 0, 0, .15);
+  color: var(--text);
+  outline: none;
+}
+
+.who input::placeholder {
+  color: rgba(255, 255, 255, .7);
+}
+
+.who input:focus {
+  box-shadow: 0 0 0 3px rgba(26, 163, 74, .25);
+  border-color: rgba(255, 255, 255, .45);
+}
+
+.main-center {
+  display: flex;
+  justify-content: center;
+  padding: 26px 16px 44px;
+}
+
+.stack {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, .06);
+}
+
+h2 {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card__head h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 2px;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.tab.is-active {
+  background: rgba(26, 163, 74, .25);
+  border-color: rgba(26, 163, 74, .55);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .topbar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .who {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: auto;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 800;
+  font-size: .95rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(10, 18, 35, .35);
+  color: var(--text);
+  outline: none;
+  min-height: 42px;
+  /* alinha alturas */
+}
+
+.field textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, .55);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(26, 163, 74, .65);
+  box-shadow: 0 0 0 3px rgba(26, 163, 74, .25);
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 14px;
+  background: #1aa34a;
+  color: white;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+button[type="submit"]:hover {
+  opacity: .92;
+}
+
+.btn-danger {
+  background: rgba(231, 76, 60, .16);
+  border: 1px solid rgba(231, 76, 60, .48);
+  color: #ffd7d2;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.btn-danger:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .06);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .92rem;
+  margin: 10px 0 0;
+}
+
+.muted {
+  opacity: .9;
+}
+
+.mensagem {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-weight: 900;
+}
+
+.mensagem.ok {
+  color: #bff3cc;
+}
+
+.mensagem.err {
+  color: #ffd7d2;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.item {
+  background: rgba(10, 18, 35, .28);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.item .t {
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.item .m {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06);
+  color: var(--muted);
+  font-weight: 900;
+  font-size: .85rem;
+}
+
+.badge--ok {
+  border-color: rgba(26, 163, 74, .45);
+  background: rgba(26, 163, 74, .12);
+  color: #bff3cc;
+}
+
+.badge--warn {
+  border-color: rgba(241, 196, 15, .5);
+  background: rgba(241, 196, 15, .12);
+  color: #ffeaa7;
+}
+
+.badge--done {
+  border-color: rgba(155, 89, 182, .55);
+  background: rgba(155, 89, 182, .16);
+  color: #f0d9ff;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.smallbtn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.smallbtn:hover {
+  background: rgba(255, 255, 255, .09);
+}
+
+.smallbtn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+
+/* ===== Estilo solicitado (v3.1) ===== */
+body {
+  /* bandeira no fundo */
+  background-image: url("assets/bandeira-parana.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* overlay escuro por cima da bandeira */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 18, 32, .72);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+/* garantir que o conteúdo fique acima do overlay */
+.topbar,
+.main-center,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* topo cinza */
+.topbar {
+  background: #CCCCCC;
+}
+
+.topbar h1,
+.topbar p,
+.who__label {
+  color: #0b1220;
+}
+
+.topbar p {
+  opacity: .9;
+}
+
+.who input {
+  background: rgba(255, 255, 255, .65);
+  border-color: rgba(0, 0, 0, .20);
+  color: #0b1220;
+}
+
+.who input::placeholder {
+  color: rgba(11, 18, 32, .55);
+}
+
+.who input:focus {
+  box-shadow: 0 0 0 3px rgba(44, 104, 174, .20);
+  border-color: rgba(44, 104, 174, .45);
+}
+
+/* logo + título */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand__logo {
+  height: 44px;
+  width: auto;
+  /* logo veio branca; inverter para ficar escura no topo cinza */
+  filter: invert(1);
+}
+
+.brand__text h1 {
+  margin: 0;
+}
+
+.brand__text p {
+  margin: 6px 0 0;
+}
+
+/* painel semitransparente (formulário inteiro e demais cards) */
+.card {
+  background: rgba(19, 41, 75, .42) !important;
+  border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(10px);
+}
+
+/* rodapé + linhas verde e azul */
+.footer {
+  margin-top: 14px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(11, 18, 32, .35);
+}
+
+.footer__stripes {
+  height: 10px;
+  background: linear-gradient(90deg, #0f7a35 0 50%, #2C68AE 50% 100%);
+}
+
+.footer__inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* badge realizado azul */
+.badge--done {
+  border-color: rgba(44, 104, 174, .75) !important;
+  background: rgba(44, 104, 174, .22) !important;
+  color: #dbe9ff !important;
+}
+
+
+/* ===== Ajustes finais solicitados (v3.2) ===== */
+.brand__logo {
+  filter: none !important;
+  /* logo colorida como no padrão */
+  height: 34px;
+}
+
+/* rodapé centralizado */
+.footer__inner {
+  justify-content: center !important;
+  text-align: center;
+}
+
+/* linhas do rodapé no estilo (azul + verde com corte diagonal) */
+.footer__stripes {
+  height: 10px !important;
+  position: relative;
+  background: transparent !important;
+  overflow: hidden;
+}
+
+.footer__stripes::before,
+.footer__stripes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* Azul longo à esquerda com corte diagonal no final */
+.footer__stripes::before {
+  left: 0;
+  width: 58%;
+  background: #2C68AE;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+}
+
+/* Verde à direita com corte diagonal no começo */
+.footer__stripes::after {
+  right: 0;
+  width: 42%;
+  background: #0f7a35;
+  clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* impedir campos ficarem brancos ao digitar / autofill */
+.field input,
+.field select,
+.field textarea {
+  background: rgba(10, 18, 35, .35) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, .55) !important;
+}
+
+/* Chrome/Safari autofill */
+.field input:-webkit-autofill,
+.field textarea:-webkit-autofill,
+.field select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px rgba(10, 18, 35, .35) inset !important;
+  box-shadow: 0 0 0 1000px rgba(10, 18, 35, .35) inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* ===== Admin: abas e gerenciamento de frota ===== */
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 12px;
+}
+
+.admin-tab {
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.admin-tab.is-active {
+  background: rgba(44, 104, 174, .22);
+  border-color: rgba(44, 104, 174, .55);
+}
+
+.admin-pane {
+  margin-top: 10px;
+}
+
+.section-title {
+  margin: 8px 0 12px;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.card-mini {
+  background: rgba(10, 18, 35, .22);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.card-mini h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.mini-form .hint {
+  margin: 8px 0 0;
+}
+
+.admin-grid {
+  align-items: stretch;
+}
+
+.row-actions .danger {
+  border-color: rgba(231, 76, 60, .55);
+  background: rgba(231, 76, 60, .12);
+}
+
+/* Fix v7: impedir inputs de formulário ficarem cinza quando preenchidos */
+.field input {
+  background: rgba(10, 18, 35, .35) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.field input:disabled {
+  opacity: .75;
+}
+
+/* Fix v8: inputs cinza após trocar de aba (Chrome internal autofill/paint) */
+.field input,
+.field select,
+.field textarea {
+  background-color: rgba(10, 18, 35, .35) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* estados de autofill */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active,
+.field textarea:-webkit-autofill,
+.field textarea:-webkit-autofill:hover,
+.field textarea:-webkit-autofill:focus,
+.field textarea:-webkit-autofill:active,
+.field select:-webkit-autofill,
+.field select:-webkit-autofill:hover,
+.field select:-webkit-autofill:focus,
+.field select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(10, 18, 35, .35) inset !important;
+  box-shadow: 0 0 0 1000px rgba(10, 18, 35, .35) inset !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff !important;
+}
+
+/* alguns Chromes usam pseudo interno */
+.field input:-internal-autofill-selected,
+.field textarea:-internal-autofill-selected,
+.field select:-internal-autofill-selected {
+  background-color: rgba(10, 18, 35, .35) !important;
+  color: #fff !important;
+}
+
+
+/* Status: Não compareceu */
+.badge--missed {
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: rgb(220, 53, 69);
+}
+
+/* Badge clicável no Admin (sem aparência de botão) */
+.badge.js-toggle-status {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 900;
+  background: transparent;
+}
+
+.badge.js-toggle-status:focus {
+  outline: 2px solid rgba(255, 255, 255, .18);
+  outline-offset: 2px;
+}
+
+/* ===== Calendário multi-seleção (Admin) ===== */
+.cal {
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(10, 18, 35, .22);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cal__title {
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.cal__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+  opacity: .85;
+  font-size: .85rem;
+  text-align: center;
+}
+
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal__day {
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(10, 18, 35, .25);
+  border-radius: 12px;
+  padding: 10px 0;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 800;
+}
+
+.cal__day:hover {
+  border-color: rgba(255, 255, 255, .18);
+}
+
+.cal__day.is-off {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.cal__day.is-today {
+  outline: 2px solid rgba(255, 255, 255, .14);
+  outline-offset: 2px;
+}
+
+.cal__day.is-selected {
+  border-color: rgba(44, 104, 174, .85);
+  background: rgba(44, 104, 174, .18);
+}
